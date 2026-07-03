@@ -1,0 +1,136 @@
+/* ==========================================================================
+   BASE — design tokens, textures, ransom lettering, tape & torn paper
+   Palette + fonts live here: change --denim, --paper etc. to retheme.
+   ========================================================================== */
+
+:root {
+  /* palette */
+  --denim:  #22375c;   /* navy denim cover */
+  --denim-deep: #182a4a;
+  --paper:  #f3ead8;   /* cream page stock */
+  --paper-dim: #e9ddc4;
+  --gold:   #d4b06a;   /* crinkled gold mats */
+  --gold-pale: #e6cf9d;
+  --coral:  #e05d55;   /* ribbon / accent */
+  --pine:   #3e6b52;   /* camp forest */
+  --teal:   #3fa8a0;   /* doodle teal */
+  --sun:    #e8b53a;   /* golden star yellow */
+  --ink:    #2c2b33;
+
+  /* type */
+  --font-display: "Alfa Slab One", "Arial Black", sans-serif;
+  --font-hand: "Caveat", "Comic Sans MS", cursive;
+  --font-mono: "Space Mono", "Courier New", monospace;
+
+  /* texture: paper grain (SVG turbulence, works everywhere, no files) */
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.06 0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+  --crinkle: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='c'%3E%3CfeTurbulence type='turbulence' baseFrequency='0.035' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.09 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23c)'/%3E%3C/svg%3E");
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body { height: 100%; }
+
+body {
+  font-family: var(--font-mono);
+  background: var(--denim-deep);
+  color: var(--ink);
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+button { font: inherit; cursor: pointer; }
+img { display: block; max-width: 100%; }
+
+/* ---------- denim texture (cover + gate) ---------- */
+.denim-bg {
+  background:
+    var(--grain),
+    repeating-linear-gradient(63deg, rgba(255,255,255,0.045) 0 1px, transparent 1px 5px),
+    repeating-linear-gradient(-27deg, rgba(0,0,0,0.06) 0 1px, transparent 1px 4px),
+    radial-gradient(120% 100% at 50% 0%, var(--denim) 55%, var(--denim-deep) 100%);
+}
+
+/* ---------- ransom-note letter chips ---------- */
+.ransom { display: inline-flex; flex-wrap: wrap; justify-content: center; gap: 0.08em; }
+.ransom .word { display: inline-flex; gap: 0.08em; white-space: nowrap; }
+
+.ransom .chip {
+  font-family: var(--font-display);
+  display: inline-block;
+  line-height: 1.15;
+  padding: 0.04em 0.18em;
+  border-radius: 0.12em;
+  box-shadow: 0.06em 0.09em 0 rgba(0,0,0,0.28);
+  transform: rotate(var(--chip-rot, 0deg));
+}
+.ransom .chip.space { background: none !important; box-shadow: none; width: 0.4em; }
+
+/* chip color schemes cycle via nth-of-type in JS-assigned classes */
+.chip--c0 { background: var(--paper);  color: var(--denim); }
+.chip--c1 { background: var(--coral);  color: var(--paper); }
+.chip--c2 { background: var(--sun);    color: var(--ink);   }
+.chip--c3 { background: var(--denim);  color: var(--paper); }
+.chip--c4 { background: var(--teal);   color: var(--paper); }
+.chip--c5 { background: var(--paper);  color: var(--coral); font-style: italic; }
+
+/* ---------- washi tape strips ---------- */
+.tape {
+  position: absolute;
+  width: 84px; height: 26px;
+  background:
+    repeating-linear-gradient(45deg, rgba(255,255,255,0.35) 0 6px, transparent 6px 12px),
+    rgba(224, 93, 85, 0.75);
+  opacity: 0.85;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.15);
+  pointer-events: none;
+}
+.tape--gold { background: repeating-linear-gradient(45deg, rgba(255,255,255,0.3) 0 6px, transparent 6px 12px), rgba(212, 176, 106, 0.8); }
+.tape--teal { background: repeating-linear-gradient(45deg, rgba(255,255,255,0.3) 0 6px, transparent 6px 12px), rgba(63, 168, 160, 0.72); }
+.tape--tl { top: -12px; left: -22px; transform: rotate(-38deg); }
+.tape--tr { top: -12px; right: -22px; transform: rotate(38deg); }
+.tape--top { top: -13px; left: 50%; transform: translateX(-50%) rotate(-2deg); }
+
+/* ---------- torn paper edge (gold mats) ---------- */
+.torn {
+  background: var(--crinkle), linear-gradient(160deg, var(--gold-pale), var(--gold));
+  clip-path: polygon(
+    1% 4%, 6% 1%, 13% 3%, 21% 0%, 30% 2%, 39% 0%, 48% 3%, 57% 1%, 66% 3%,
+    75% 0%, 84% 2%, 93% 0%, 99% 3%, 100% 12%, 98% 22%, 100% 33%, 98% 44%,
+    100% 55%, 99% 66%, 100% 78%, 98% 88%, 100% 96%, 93% 99%, 84% 97%,
+    74% 100%, 63% 98%, 52% 100%, 41% 98%, 30% 100%, 19% 97%, 9% 100%,
+    2% 97%, 0% 88%, 2% 77%, 0% 66%, 1% 55%, 0% 43%, 2% 32%, 0% 21%, 2% 11%
+  );
+}
+.torn--white { background: var(--grain), linear-gradient(160deg, #fdf9ef, #f0e8d5); }
+
+/* ---------- polaroid frame ---------- */
+.polaroid {
+  background: #fdfbf4;
+  padding: 4.5% 4.5% 13% 4.5%;
+  box-shadow: 0 3px 10px rgba(20, 20, 40, 0.25);
+}
+
+/* ---------- sticker positioning ---------- */
+.sticker {
+  position: absolute;
+  pointer-events: none;
+  filter: drop-shadow(1px 2px 1px rgba(0,0,0,0.12));
+  z-index: 5;
+}
+.sticker svg { width: 100%; height: 100%; }
+
+/* ---------- shared focus style ---------- */
+:focus-visible {
+  outline: 3px solid var(--sun);
+  outline-offset: 2px;
+}
+
+/* ---------- reduced motion: kill the theatrics ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

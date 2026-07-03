@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex" />
+  <title>Tech Trek · Camp Carson 2026</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏕️</text></svg>" />
+
+  <!-- Fonts: Alfa Slab One (ransom chips) · Caveat (handwriting) · Space Mono (tech labels) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Caveat:wght@500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/gate.css" />
+  <link rel="stylesheet" href="css/book.css" />
+</head>
+<body>
+
+  <!-- ============ PASSWORD GATE ============ -->
+  <div id="gate">
+    <div class="gate-cover">
+      <div class="gate-spiral" aria-hidden="true"></div>
+
+      <div class="gate-card" id="gate-card">
+        <div class="gate-tape" aria-hidden="true"></div>
+        <p class="gate-eyebrow">PROPERTY OF CAMP CARSON · EST. SUMMER 2026</p>
+        <h1 class="gate-title" id="gate-title" aria-label="Tech Trek"></h1>
+        <p class="gate-hand">psst… what's the secret password?</p>
+
+        <form id="gate-form" autocomplete="off">
+          <input
+            type="password"
+            id="gate-input"
+            placeholder="enter password"
+            aria-label="Password"
+            autocapitalize="off"
+            autocorrect="off"
+            spellcheck="false"
+          />
+          <button type="submit" id="gate-btn">UNLOCK</button>
+        </form>
+        <p class="gate-error" id="gate-error" role="alert"></p>
+      </div>
+
+      <p class="gate-footnote">a scrapbook · for camp eyes only 🌲</p>
+    </div>
+
+    <!-- polaroids walk in here on unlock -->
+    <div id="crowd" aria-hidden="true"></div>
+  </div>
+
+  <!-- ============ THE SCRAPBOOK ============ -->
+  <main id="scene" hidden>
+    <button class="nav-arrow nav-arrow--prev" id="nav-prev" aria-label="Previous page">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M30 8 Q18 16 12 24 Q18 32 30 40" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 24 L26 22 M12 24 L26 27" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/></svg>
+    </button>
+
+    <div id="book-wrap">
+      <div id="book">
+        <div class="spread" id="spread"></div>
+        <div class="leaf" id="leaf" hidden></div>
+        <div class="spiral" aria-hidden="true"></div>
+      </div>
+    </div>
+
+    <button class="nav-arrow nav-arrow--next" id="nav-next" aria-label="Next page">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M18 8 Q30 16 36 24 Q30 32 18 40" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M36 24 L22 22 M36 24 L22 27" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/></svg>
+    </button>
+
+    <p id="page-indicator" aria-live="polite"></p>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script src="js/content.js"></script>
+  <script src="js/stickers.js"></script>
+  <script src="js/gate.js"></script>
+  <script src="js/book.js"></script>
+</body>
+</html>
